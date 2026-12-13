@@ -35,3 +35,6 @@ cat /tmp/game-character-yelp-out/entry.txt
 With no environment variable set, the program writes to `/output/entry.txt`,
 which is where the make.fun grader expects it. Node standard library only,
 no network.
+
+Gate check: the entry is 184 characters on one line, inside the kit's
+1–199 character limit for `/output/entry.txt`; no strategy note is required.
