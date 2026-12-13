@@ -33,6 +33,11 @@ function validate(text: string): void {
   if (text !== text.trim()) {
     throw new Error("entry must not carry leading or trailing spaces");
   }
+  // Tabs and double spaces would break the one-line rendering
+  // the judges read, so refuse them before writing anything.
+  if (/\t| {2}/.test(text)) {
+    throw new Error("entry must use single spaces only");
+  }
   // Star-rating energy is part of the brief, not decoration:
   // the review has to open with its verdict.
   if (!/^[1-5]\/5:/.test(text)) {
